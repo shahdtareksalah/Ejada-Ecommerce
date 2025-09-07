@@ -1,0 +1,39 @@
+.headerContainer {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+.headerLogo {
+  color: var(--white);
+  text-decoration: inherit;
+  font-size: 2.3rem;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.headerLogo:hover {
+  color: var(--light-blue);
+}
+
+.headerLogo h1 {
+  margin: 0;
+  display: flex;
+  font-weight: 700;
+}
+
+.headerLogo h1 span {
+  display: block;
+  margin-right: 5px;
+}
+
+.headerLeftBar {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
