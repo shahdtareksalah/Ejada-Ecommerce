@@ -28,7 +28,7 @@ const NewArrivals: React.FC = () => {
   };
 
   const handleAddToCart = (item: any) => {
-    // ابعتي الكائن كامل مش الـ id بس
+   
     dispatch(
       addToCart({
         id: item.id,
@@ -71,7 +71,6 @@ const NewArrivals: React.FC = () => {
                 <h5 className={styles.productTitle}>{item.title}</h5>
                 <p className={styles.price}>${item.price}</p>
 
-                {/* زرار Add to Cart */}
                 <button
                   onClick={() => dispatch(addToCart(item))}
                   className={styles.addToCartBtn}

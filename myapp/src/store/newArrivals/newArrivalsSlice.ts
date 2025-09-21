@@ -1,4 +1,3 @@
-// src/store/newArrivals/newArrivalsSlice.ts
 import { createSlice } from "@reduxjs/toolkit";
 import actGetNewArrivals from "./act/actGetNewArrivals";
 import actAddNewArrival from "./act/actAddNewArrival";

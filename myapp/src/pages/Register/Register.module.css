@@ -27,7 +27,7 @@
   border-radius: 16px;
   box-shadow: 0 4px 20px var(--color-shadow);
   width: 100%;
-  max-width: 600px; /* زدنا العرض الأقصى */
+  max-width: 600px; 
 }
 
 .registerHeading {
@@ -39,7 +39,7 @@
 }
 
 .registerForm {
-  width: 100%; /* الفورم ياخد العرض الكامل داخل الكارد */
+  width: 100%; 
 }
 
 .formGroup {

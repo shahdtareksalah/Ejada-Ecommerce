@@ -1,13 +1,13 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-// layouts
+
 const MainLayout = lazy(() => import("@layouts/MainLayout/MainLayout"));
 const ProfileLayout = lazy(
   () => import("@layouts/ProfileLayout/ProfileLayout")
 );
-// components
+
 import { LottieHandler, PageSuspenseFallback } from "@components/feedback";
-// pages
+
 const Home = lazy(() => import("@pages/Home/Home"));
 const Wishlist = lazy(() => import("@pages/Wishlist"));
 const Categories = lazy(() => import("@pages/Categories/Categories"));
@@ -19,13 +19,13 @@ const Register = lazy(() => import("@pages/Register/Register"));
 const Account = lazy(() => import("@pages/Account/Account"));
 const Orders = lazy(() => import("@pages/Orders"));
 
-// ✨ Dashboard page
+
 const Dashboard = lazy(() => import("@pages/Dashboard/Dashboard"));
 
-// error
+
 import Error from "@pages/Error";
 
-// protect route
+
 import ProtectedRoute from "@components/Auth/ProtectedRoute";
 
 const router = createBrowserRouter([
@@ -150,7 +150,7 @@ const router = createBrowserRouter([
           },
         ],
       },
-      // ✨ Dashboard Route
+    
       {
         path: "/dashboard",
         element: (

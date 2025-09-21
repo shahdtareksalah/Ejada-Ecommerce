@@ -35,7 +35,6 @@ const useLogin = () => {
     dispatch(actAuthLogin(data))
       .unwrap()
       .then(() => {
-        // 登录成功后自动加载用户的心愿单数据
         dispatch(actGetWishlist("productsIds"));
         navigate("/");
       });

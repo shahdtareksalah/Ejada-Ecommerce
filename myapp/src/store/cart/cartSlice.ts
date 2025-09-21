@@ -25,13 +25,13 @@ const cartSlice = createSlice({
     addToCart: (state, action) => {
       const product = action.payload;
 
-      // دعم الحالتين: لو جالك id بس أو كائن كامل
+     
       const id = typeof product === "number" ? product : product.id;
 
-      // زود الكمية
+     
       state.items[id] = (state.items[id] || 0) + 1;
 
-      // لو المنتج جالك ككائن كامل (new arrivals) ضيفه في productsFullInfo
+     
       if (typeof product !== "number") {
         const exists = state.productsFullInfo.find((p) => p.id === product.id);
         if (!exists) {
@@ -66,7 +66,7 @@ const cartSlice = createSlice({
     builder.addCase(actGetProductsByItems.fulfilled, (state, action) => {
       state.loading = "succeeded";
 
-      // دمج المنتجات الجديدة مع اللي موجود بالفعل
+     
       const newProducts = action.payload.filter(
         (p: TProduct) => !state.productsFullInfo.find((el) => el.id === p.id)
       );

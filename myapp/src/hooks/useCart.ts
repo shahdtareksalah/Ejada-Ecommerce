@@ -42,7 +42,6 @@ const useCart = () => {
 
     return () => {
       promise.abort();
-      // شيلنا cleanCartProductsFullInfo() عشان مايمسحش الـ New Arrivals
       dispatch(resetOrderStatus());
     };
   }, [dispatch]);

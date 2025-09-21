@@ -1,4 +1,3 @@
-// @store/store.ts
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import {
   persistStore,
@@ -12,7 +11,6 @@ import {
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
-// slices
 import categories from "./categories/categoriesSlice";
 import products from "./products/productsSlice";
 import cart from "./cart/cartSlice";
@@ -21,17 +19,16 @@ import auth from "./auth/authSlice";
 import orders from "./orders/ordersSlice";
 import newArrivals from "./newArrivals/newArrivalsSlice";
 
-// ✅ configs
 const rootPersistConfig = {
   key: "root",
   storage,
-  whitelist: ["cart", "auth"], // cart & auth بس بيتخزنوا
+  whitelist: ["cart", "auth"], 
 };
 
 const authPersistConfig = {
   key: "auth",
   storage,
-  whitelist: ["user", "accessToken"], // ✅ مش whiteList
+  whitelist: ["user", "accessToken"], 
 };
 
 const cartPersistConfig = {
@@ -43,10 +40,10 @@ const cartPersistConfig = {
 const newArrivalsPersistConfig = {
   key: "newArrivals",
   storage,
-  whitelist: ["items"], // هتتخزن المنتجات الجديدة
+  whitelist: ["items"], 
 };
 
-// ✅ rootReducer
+
 const rootReducer = combineReducers({
   auth: persistReducer(authPersistConfig, auth),
   categories,
@@ -57,10 +54,10 @@ const rootReducer = combineReducers({
   wishlist,
 });
 
-// ✅ persistedReducer
+
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
 
-// ✅ store
+
 const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
@@ -71,11 +68,11 @@ const store = configureStore({
     }),
 });
 
-// ✅ types
+
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
-// ✅ persistor
+
 const persistor = persistStore(store);
 
 export { store, persistor };

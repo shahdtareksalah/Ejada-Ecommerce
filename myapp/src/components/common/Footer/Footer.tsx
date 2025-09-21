@@ -3,7 +3,7 @@ const Footer = () => {
     <footer className="bg-black text-light py-5 px-4">
       <div className="container">
         <div className="row gy-4">
-          {/* Come by */}
+        
           <div className="col-12 col-md-3">
             <h5 className="fw-bold mb-3">Come by</h5>
             <p className="mb-4">
@@ -15,14 +15,14 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Say hello */}
+         
           <div className="col-12 col-md-3">
             <h5 className="fw-bold mb-3">Say hello</h5>
             <p className="mb-3 text-decoration-underline">Email us</p>
             <i className="bi bi-instagram fs-3"></i>
           </div>
 
-          {/* Explore */}
+        
           <div className="col-12 col-md-3">
             <h5 className="fw-bold mb-3">Explore</h5>
             <ul className="list-unstyled">
@@ -34,7 +34,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Tagline */}
+         
           <div className="col-12 col-md-3">
             <p className="fst-italic text-yellow mb-3">
               Progressive Pilates. <br />
@@ -44,7 +44,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Section */}
+       
         <div className="row mt-5 pt-4 border-top border-light">
           <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
             <h1 className="fw-bold display-4">OUR<br />SHADOW</h1>

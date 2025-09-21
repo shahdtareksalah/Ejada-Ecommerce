@@ -10,11 +10,9 @@ import"./services/axios-global.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "@styles/global.css";
-// animations
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// Initialize AOS
 AOS.init({
   duration: 800,
   easing: 'ease-in-out',

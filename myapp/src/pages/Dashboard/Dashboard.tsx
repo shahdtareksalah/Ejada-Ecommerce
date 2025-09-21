@@ -11,7 +11,6 @@ import { Container, Row, Col, Alert, Button } from "react-bootstrap";
 const Dashboard: React.FC = () => {
   const dispatch = useAppDispatch();
 
-  // ✅ compatible with slice (items instead of records, loading is boolean)
   const { items: arrivals, loading, error } = useAppSelector(
     (state: any) => state.newArrivals
   );
@@ -25,11 +24,9 @@ const Dashboard: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    // Fetch data when page loads
     dispatch(actGetNewArrivals());
   }, [dispatch]);
 
-  // ✅ Add product
   const handleAddProduct = async () => {
     if (!title || !price || !catPrefix || !img) {
       setAlert({ type: "danger", text: "Please fill all fields" });
@@ -61,7 +58,6 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  // ✅ Delete product
   const handleDelete = async (id: number) => {
     const confirmed = window.confirm("Are you sure you want to delete this product?");
     if (!confirmed) return;

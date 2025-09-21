@@ -1,11 +1,11 @@
 :root {
-  --primary-blue: #001f3f; /* navy */
-  --secondary-blue: #001a36; /* darker navy for hover */
-  --light-blue: #001327; /* very dark navy for accents */
-  --dark-grey: #000000; /* constrain to black for Home */
-  --medium-grey: rgba(0,0,0,0.64); /* use alpha black for secondary text */
+  --primary-blue: #001f3f; 
+  --secondary-blue: #001a36; 
+  --light-blue: #001327; 
+  --dark-grey: #000000; 
+  --medium-grey: rgba(0,0,0,0.64); 
   --grey-dark: #343a40;
-  --light-grey: #ffffff; /* keep Home background clean white */
+  --light-grey: #ffffff;
   --white: #ffffff;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   --border-radius: 12px;
