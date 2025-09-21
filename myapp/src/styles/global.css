@@ -1,21 +1,24 @@
 :root {
-  --primary-blue: #5C6B73;
-  --secondary-blue: #9DB4C0;
-  --light-blue: #e3f2fd;
-  --dark-grey: #253237;
-  --medium-grey: #575857;
-  --light-grey: #f5f5f5;
+  --primary-blue: #001f3f; /* navy */
+  --secondary-blue: #001a36; /* darker navy for hover */
+  --light-blue: #001327; /* very dark navy for accents */
+  --dark-grey: #000000; /* constrain to black for Home */
+  --medium-grey: rgba(0,0,0,0.64); /* use alpha black for secondary text */
+  --grey-dark: #343a40;
+  --light-grey: #ffffff; /* keep Home background clean white */
   --white: #ffffff;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --border-radius: 8px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --border-radius: 12px;
 }
 
-* {
-  box-sizing: border-box;
+*{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   background-color: var(--light-grey);
   color: var(--dark-grey);
   line-height: 1.6;
@@ -24,8 +27,8 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--primary-blue);
-  border-color: var(--primary-blue);
+  background-color: var(--black);
+  border-color: var(--white);
   border-radius: var(--border-radius);
   padding: 10px 20px;
   font-weight: 500;
@@ -58,9 +61,9 @@ body {
 }
 
 .section-title {
-  color: var(--primary-blue);
-  font-size: 2.5rem;
-  font-weight: 600;
+  color: var(--black);
+  font-size: 3rem;
+  font-weight: 800;
   margin-bottom: 2rem;
   text-align: center;
 }
@@ -88,7 +91,9 @@ body {
     padding: 1rem 0;
   }
 }
-
+h1{
+  font-weight: 800;
+}
 .notFound {
   padding-top: 15%;
   text-align: center;

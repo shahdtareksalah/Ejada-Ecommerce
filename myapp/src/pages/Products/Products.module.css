@@ -1,5 +1,57 @@
-.productsPage {
-  background-color: var(--light-grey);
-  min-height: 100vh;
+
+:root {
+  --font-input: 'Inter', sans-serif;
+  --color-input-bg: #ffffff;
+  --color-input-border: #ccc;
+  --color-input-focus-border: #101112;
+  --color-input-text: #333;
+  --color-input-placeholder: #888;
+  --color-input-shadow: rgba(16, 17, 18, 0.1);
 }
 
+.searchInput {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: block;
+  padding: 12px 20px;
+  font-family: var(--font-input);
+  font-size: 1rem;
+  color: var(--color-input-text);
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.searchInput::placeholder {
+  color: var(--color-input-placeholder);
+  opacity: 1;
+  font-style: italic;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-input-focus-border);
+  box-shadow: 0 0 8px var(--color-input-shadow);
+}
+
+.searchInput:hover {
+  border-color: var(--color-input-focus-border);
+}
+
+@media (max-width: 768px) {
+  .searchInput {
+    max-width: 400px;
+    padding: 10px 15px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchInput {
+    max-width: 300px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}

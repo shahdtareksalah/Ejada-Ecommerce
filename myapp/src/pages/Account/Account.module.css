@@ -1,0 +1,60 @@
+
+:root {
+  --font-heading: 'Raleway', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-bg-page: #ffffff;
+  --color-card-bg: #f9f9f9;
+  --color-text-main: #222222;
+  --color-text-secondary: #555555;
+  --color-border: #dddddd;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+.accountPage {
+  background-color: var(--color-bg-page);
+  min-height: 80vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.accountCard {
+  background: var(--color-card-bg);
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--color-shadow);
+  width: 100%;
+  max-width: 500px;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-text-main);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.infoItem {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.infoItem:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--color-text-main);
+}

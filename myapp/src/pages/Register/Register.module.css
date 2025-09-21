@@ -1,0 +1,96 @@
+
+:root {
+  --font-heading: 'Raleway', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-bg-page: #f4f6f8;
+  --color-card-bg: #ffffff;
+  --color-text-main: #333333;
+  --color-text-secondary: #666666;
+  --color-accent: #0c0d0e;
+  --color-input-border: #d1d5db;
+  --color-input-focus: #5a8dee;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+.registerContainer {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-page);
+  padding: 40px 20px;
+}
+
+.registerCard {
+  background-color: var(--color-card-bg);
+  padding: 35px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px var(--color-shadow);
+  width: 100%;
+  max-width: 600px; /* زدنا العرض الأقصى */
+}
+
+.registerHeading {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  color: var(--color-text-main);
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.registerForm {
+  width: 100%; /* الفورم ياخد العرض الكامل داخل الكارد */
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formLabel {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.formControl {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-main);
+  background-color: #fafafa;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formControl:focus {
+  outline: none;
+  border-color: var(--color-input-focus);
+  box-shadow: 0 0 6px rgba(90, 141, 238, 0.3);
+}
+
+.submitButton {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: white;
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: #4b7cd6;
+  transform: translateY(-2px);
+}
+
+.errorText {
+  color: #e53e3e;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}

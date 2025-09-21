@@ -4,7 +4,6 @@ import {
   actGetProductsByItems,
   cartItemChangeQuantity,
   cartItemRemove,
-  cleanCartProductsFullInfo,
 } from "@store/cart/cartSlice";
 import { resetOrderStatus } from "@store/orders/ordersSlice";
 
@@ -43,7 +42,7 @@ const useCart = () => {
 
     return () => {
       promise.abort();
-      dispatch(cleanCartProductsFullInfo());
+      // شيلنا cleanCartProductsFullInfo() عشان مايمسحش الـ New Arrivals
       dispatch(resetOrderStatus());
     };
   }, [dispatch]);

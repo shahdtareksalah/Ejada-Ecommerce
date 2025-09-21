@@ -1,139 +1,95 @@
-.homePage {
-  background-color: var(--light-grey);
-  min-height: 100vh;
+:root {
+  /* === Color Palette (White / Black / Grey Only) === */
+  --white: #ffffff;
+  --black: #000000;
+  --grey-light: #f5f5f5;
+  --grey-medium: #6c757d;
+  --grey-dark: #343a40;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --border-radius: 8px;
 }
 
-.featuresSection {
-  padding: 4rem 0;
-  background-color: var(--white);
-  margin: 2rem 0;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-
-.featureCard {
-  height: 100%;
-  border: none;
-  background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%);
-  transition: all 0.3s ease;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.featureCard:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(44, 90, 160, 0.2);
-}
-
-.featureIcon {
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
-  color: var(--white);
-  font-size: 2rem;
-  box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
-}
-
-.featureCard .card-title {
-  color: var(--primary-blue);
-  font-weight: 600;
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-}
-
-.featureCard .card-text {
-  color: var(--medium-grey);
-  line-height: 1.6;
-  font-size: 1rem;
-}
-
-
-@media (max-width: 768px) {
-  .featuresSection {
-    padding: 2rem 0;
-    margin: 1rem 0;
-  }
-  
-  .featureIcon {
-    width: 60px;
-    height: 60px;
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .featureCard .card-title {
-    font-size: 1.1rem;
-  }
-  
-  .featureCard .card-text {
-    font-size: 0.9rem;
-  }
-}
+/* Centered max-width wrapper for all sections */
+/* ===== Hero Swiper Section ===== */
 .heroSwiper {
   position: relative;
   width: 100%;
-  height: 80vh;
+  height: 100vh;
+  background-color: var(--white); /* خلفية بيضاء */
 }
 
 .heroSwiper img {
   object-fit: cover;
+  width: 100%;
   height: 100%;
+  display: block;
+  filter: brightness(0.6); /* لتفتيح الصور وظهور النصوص بوضوح */
 }
 
+/* Caption */
 .caption {
   position: absolute;
-  bottom: 20%;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  color: #fff;
+  top: 50%;
+  left: 5%;
+  transform: translate(0, -50%);
+  text-align: left;
+  color: var(--white); /* النص أسود */
+  max-width: 900px;
+  padding: 1rem;
 }
 
 .caption h1 {
-  font-size: 2.5rem;
+  font-size: 3.5rem;
   font-weight: bold;
+    color:rgb(231, 253, 144);
+
 }
 
 .caption p {
-  margin: 15px 0;
+  margin: 20px 0;
+  font-size: 1.3rem;
 }
 
-/* ===== Swiper Navigation Buttons ===== */
+/* Button */
+.caption .btn {
+  background-color: var(--black); /* أسود */
+  color: var(--white); /* نص أبيض */
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.caption .btn:hover {
+  background-color: var(--grey-dark); /* رمادي غامق عند hover */
+  color: var(--white);
+}
+
+/* Swiper Navigation (اختياري لو استخدمتي navigation لاحقًا) */
 .heroSwiper :global(.swiper-button-next),
 .heroSwiper :global(.swiper-button-prev) {
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
+  color: var(--black);
+  background: rgba(255, 255, 255, 0.6);
   width: 45px;
   height: 45px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .heroSwiper :global(.swiper-button-next:hover),
 .heroSwiper :global(.swiper-button-prev:hover) {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--white);
 }
 
-/* Position fix */
-.heroSwiper :global(.swiper-button-next) {
-  right: 20px;
-}
-
-.heroSwiper :global(.swiper-button-prev) {
-  left: 20px;
-}
-
-/* ===== Swiper Pagination Dots ===== */
+/* Swiper Pagination (إذا حابة تضيفي pagination) */
 .heroSwiper :global(.swiper-pagination-bullet) {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.3);
   width: 12px;
   height: 12px;
   margin: 0 6px !important;
@@ -142,7 +98,256 @@
 }
 
 .heroSwiper :global(.swiper-pagination-bullet-active) {
-  background: #fff;
+  background: var(--black);
 }
 
+
+/* ===== Features Section ===== */
+.featuresSection {
+  padding: 5rem 2rem;
+  text-align: center;
+  margin: 100px auto;
+  max-width: 1300px;
+  background: var(--grey-light);
+  border-radius: 24px;
+}
+
+.featureCard {
+  height: 100%;
+  border: none;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.featureCard:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+.featureIcon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--black), var(--grey-dark));
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.35s ease;
+}
+
+.featureCard:hover .featureIcon {
+  transform: scale(1.15) rotate(-5deg);
+  background: linear-gradient(135deg, var(--grey-dark), var(--black));
+}
+
+.featureCard .card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--black);
+  letter-spacing: 0.5px;
+}
+
+.featureCard .card-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--grey-medium);
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+/* ===== Image Sections ===== */
+.positionRelative {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.positionRelative img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+   object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.positionRelative:hover img {
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.positionRelative:hover .overlay {
+  opacity: 1;
+}
+
+
+
+/* ===== Customer Reviews Section ===== */
+.customerReviewsSection {
+  padding: 5rem 2rem;
+  margin-top: 80px;
+  background: var(--grey-light);
+  border-radius: 24px;
+}
+
+.customerReviewsSection h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  color: var(--black);
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.customerReviewsSection h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--black);
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+.reviewCard {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.35s ease;
+  padding: 2rem 1.5rem;
+  height: 100%;
+  text-align: left;
+}
+
+.reviewCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+.stars {
+  background: linear-gradient(90deg, #ffce3a, #ffb400);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.reviewText {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--grey-dark);
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.customerName {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--black);
+  text-align: right;
+  letter-spacing: 0.3px;
+}
+
+/* Swiper tweaks */
+.swiper {
+  padding-bottom: 3rem;
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* إذا حبيت تضيف تباعد داخلي للكارد على جميع الشاشات */
+@media (max-width: 768px) {
+  .reviewCard {
+    padding: 1rem;
+  }
+}
+
+
+/* ===== Newsletter Section ===== */
+.newsletterSection {
+  background: var(--grey-dark);
+  padding: 4rem 0;
+  border-radius: 12px;
+  text-align: center;
+  margin: 100px;
+}
+
+.newsletterContent {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.newsletterTitle {
+  color: var(--white);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.emailInput {
+  flex: 1;
+  min-width: 280px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  outline: none;
+}
+
+.subscribeButton {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.subscribeButton:hover {
+  background: var(--grey-dark);
+  transform: translateY(-2px);
+}
 

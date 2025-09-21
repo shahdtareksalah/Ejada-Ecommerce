@@ -24,7 +24,7 @@ const HeaderLeftBar = () => {
       <HeaderCounter
         to="cart"
         title="Cart"
-        totalQuantity={cartTotalQuantity}
+        totalQuantity={cartTotalQuantity > 0 ? cartTotalQuantity : 0}
         svgIcon={<CartIcon title="cart" />}
       />
     </div>

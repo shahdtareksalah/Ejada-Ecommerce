@@ -19,27 +19,35 @@ const Cart = () => {
   return (
     <div className={styles.cartPage}>
       <Container className="page-container">
-        <Heading title="购物车" />
+        <Heading title="Shopping Cart" data-aos="fade-down" />
         <Loading status={loading} error={error} type="cart">
           {products.length ? (
             <>
-              <CartItemList
-                products={products}
-                changeQuantityHandler={changeQuantityHandler}
-                removeItemHandler={removeItemHandler}
-              />
-              <CartSubtotalPrice
-                products={products}
-                userAccessToken={userAccessToken}
-              />
+              <div data-aos="fade-up">
+                <CartItemList
+                  products={products}
+                  changeQuantityHandler={changeQuantityHandler}
+                  removeItemHandler={removeItemHandler}
+                />
+              </div>
+              <div data-aos="fade-up" data-aos-delay="200">
+                <CartSubtotalPrice
+                  products={products}
+                  userAccessToken={userAccessToken}
+                />
+              </div>
             </>
           ) : placeOrderStatus === "succeeded" ? (
-            <LottieHandler
-              message="订单提交成功！"
-              type="success"
-            />
+            <div data-aos="zoom-in">
+              <LottieHandler
+                message="Your order has been placed successfully!"
+                type="success"
+              />
+            </div>
           ) : (
-            <LottieHandler message="购物车为空" type="empty" />
+            <div data-aos="zoom-in">
+              <LottieHandler message="Your cart is empty" type="empty" />
+            </div>
           )}
         </Loading>
       </Container>

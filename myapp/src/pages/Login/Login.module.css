@@ -1,0 +1,100 @@
+/* Login.module.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  --font-heading: 'Raleway', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --color-bg: #f8f9fa;
+  --color-card-bg: #ffffff;
+  --color-primary: #1f2937;
+  --color-secondary: #4b5563;
+  --color-accent: #3b82f6;
+  --color-input-border: #ccc;
+  --color-input-focus: #3b82f6;
+  --color-button: #0c0d0e;
+  --color-button-hover: #2563eb;
+}
+
+.loginContainer {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  padding: 40px 20px;
+}
+
+.loginCard {
+  background-color: var(--color-card-bg);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.loginHeading {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formLabel {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.formControl {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-primary);
+  background-color: #fff;
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formControl:focus {
+  outline: none;
+  border-color: var(--color-input-focus);
+  box-shadow: 0 0 5px rgba(59,130,246,0.3);
+}
+
+.submitButton {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: var(--color-button);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submitButton:hover {
+  background-color: var(--color-button-hover);
+  transform: translateY(-2px);
+}
+
+.alertCustom {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+}
+
+/* Spinner inside button */
+.buttonSpinner {
+  margin-right: 8px;
+}

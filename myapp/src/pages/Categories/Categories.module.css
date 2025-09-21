@@ -1,5 +1,53 @@
 .categoriesPage {
-  background-color: var(--light-grey);
+  background: #f8f9fa;
   min-height: 100vh;
+  padding: 60px 0;
+  
+}
+
+.categoriesPage .page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  
+}
+
+.categoriesPage .section-title {
+  text-align: center;
+  font-size: 3rem; 
+  font-weight: 800;
+  color: black;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  align-items: start;
+  padding: 40px 0;
+}
+
+@media (max-width: 768px) {
+  .categoriesGrid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .categoriesPage .section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 

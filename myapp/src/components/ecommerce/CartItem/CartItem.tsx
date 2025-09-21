@@ -22,7 +22,6 @@ const CartItem = memo(
     changeQuantityHandler,
     removeItemHandler,
   }: CartItemProps) => {
-    // render option list
     const renderOptions = Array(max)
       .fill(0)
       .map((_, idx) => {
@@ -40,7 +39,7 @@ const CartItem = memo(
     };
 
     return (
-      <div className={cartItem}>
+      <div className={cartItem} data-aos="fade-right">
         <ProductInfo title={title} price={price} img={img} direction="column">
           <Button
             variant="secondary"

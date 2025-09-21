@@ -27,6 +27,27 @@
       "firstName": "Shahoda",
       "lastName": "salah",
       "id": 4
+    },
+    {
+      "email": "ttt@gmail.com",
+      "password": "$2a$10$Xw7Kszn.NogSkWxLyjO.Sui75pIHGVJJp4JC3brI0cY1fmHX8gCS.",
+      "firstName": "shsh",
+      "lastName": "Tarek",
+      "id": 5
+    },
+    {
+      "email": "ttt6666666@gmail.com",
+      "password": "$2a$10$X6t2nKDhQ3YFOHqP4rguUeuPeezN40qLFD1OwUhQCM8.d5dQqVFxq",
+      "firstName": "Shahoda",
+      "lastName": "Tarek",
+      "id": 6
+    },
+    {
+      "email": "wooooo@gmail.com",
+      "password": "$2a$10$4bSEEydVYnLLwqwOrs3w.O49vQiHESZKrMBnfeJRg5T/Dlzu7wlCu",
+      "firstName": "sjsi",
+      "lastName": "sssj",
+      "id": 7
     }
   ],
   "categories": [
@@ -129,21 +150,6 @@
   ],
   "wishlist": [
     {
-      "userId": 1,
-      "productId": 6,
-      "id": 4
-    },
-    {
-      "userId": 1,
-      "productId": 5,
-      "id": 5
-    },
-    {
-      "userId": 1,
-      "productId": 4,
-      "id": 6
-    },
-    {
       "userId": 3,
       "productId": 5,
       "id": 8
@@ -154,16 +160,6 @@
       "id": 9
     },
     {
-      "userId": 2,
-      "productId": 1,
-      "id": 10
-    },
-    {
-      "userId": 2,
-      "productId": 3,
-      "id": 11
-    },
-    {
       "userId": 4,
       "productId": 17,
       "id": 12
@@ -172,6 +168,16 @@
       "userId": 4,
       "productId": 5,
       "id": 13
+    },
+    {
+      "userId": 6,
+      "productId": 5,
+      "id": 17
+    },
+    {
+      "userId": 7,
+      "productId": 5,
+      "id": 18
     }
   ],
   "orders": [
@@ -342,6 +348,127 @@
       ],
       "subtotal": 300,
       "id": 10
+    },
+    {
+      "userId": 1,
+      "items": [
+        {
+          "id": 5,
+          "title": "Sweatshirt shorts",
+          "price": 300,
+          "img": "https://www.gliks.com/cdn/shop/files/Lifestyle-Mica-Denim-High-Rise-Wide-Leg-Jeans-Women-Rustic-Orange-MDP-W506CM_3000x.jpg",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 300,
+      "id": 11
+    },
+    {
+      "userId": 1,
+      "items": [
+        {
+          "id": 6,
+          "title": "Velour top",
+          "price": 300,
+          "img": "https://image.hm.com/assets/hm/4c/c6/4cc6e096636a3d2092c39973053030f63a4aa146.jpg?imwidth=2160",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 300,
+      "id": 12
+    },
+    {
+      "userId": 2,
+      "items": [
+        {
+          "id": 5,
+          "title": "shadow 1",
+          "price": 700,
+          "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:2060ea1c-4dfc-4661-b9f4-fa2294fa0c04/as/EID-1a3d1c9bff6bab7c9dccbe1888caec91f8353f39.jpg?preferwebp=true&width=1920&auto=webp",
+          "quantity": 2
+        },
+        {
+          "id": 4,
+          "title": "Cotton t-shirt",
+          "price": 100,
+          "img": "https://www.gliks.com/cdn/shop/files/mica-bootcut-women-jeans-green-2_3000x.jpg",
+          "quantity": 2
+        }
+      ],
+      "subtotal": 1600,
+      "id": 13
+    },
+    {
+      "userId": 2,
+      "items": [
+        {
+          "id": 3,
+          "title": "Bespoke Steel Gloves",
+          "price": 519.25,
+          "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:4a10232f-5482-432a-9b32-4e3e31957ab3/as/EID-0cbde6eadc25d7fef3b3424d914ac0f91a6dccd7.jpg?preferwebp=true&width=1920&auto=webp",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 519.25,
+      "id": 14
+    }
+  ],
+  "newArrivals": [
+    {
+      "title": "Tasty Bronze Hat",
+      "price": 200,
+      "cat_prefix": "men",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:5ab32433-2fed-4299-bdfb-b6dff0426898/as/EID-a8b0d3af7d2d406498aed6d5d07daee6782355d9.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 2
+    },
+    {
+      "title": "Bespoke Steel Gloves",
+      "price": 519.25,
+      "cat_prefix": "women",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:4a10232f-5482-432a-9b32-4e3e31957ab3/as/EID-0cbde6eadc25d7fef3b3424d914ac0f91a6dccd7.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 3
+    },
+    {
+      "title": "Handcrafted Aluminum Towels",
+      "price": 699.2,
+      "cat_prefix": "kids",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:b3c7cc67-5e4f-48ea-be00-296939a48e2c/as/EID-928b0f159573f2c20374e567cc5227027095e18f.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 4
+    },
+    {
+      "title": "shadow 1",
+      "price": 700,
+      "cat_prefix": "men",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:2060ea1c-4dfc-4661-b9f4-fa2294fa0c04/as/EID-1a3d1c9bff6bab7c9dccbe1888caec91f8353f39.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 5
+    },
+    {
+      "title": "Unbranded Cotton Towels",
+      "price": 500,
+      "cat_prefix": "women",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:36635219-dbe9-4442-95e3-c48c431e3711/as/EID-85719bc519e8099dc859d23a6f67079e9c9f7d9a.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 6
+    },
+    {
+      "title": "shadow Bronze Hat",
+      "price": 790,
+      "cat_prefix": "women",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:11734b30-13de-4540-af50-887a1ed65517/as/EID-c5f896ccfeaa72b2465c437032787783a50e4d03.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 7
+    },
+    {
+      "title": "shadow 1",
+      "price": 700,
+      "cat_prefix": "men",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:5ab32433-2fed-4299-bdfb-b6dff0426898/as/EID-a8b0d3af7d2d406498aed6d5d07daee6782355d9.jpg?preferwebp=true&width=1920&auto=webp",
+      "max": 10,
+      "id": 8
     }
   ]
 }

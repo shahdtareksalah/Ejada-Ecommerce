@@ -14,10 +14,13 @@ const Categories = lazy(() => import("@pages/Categories/Categories"));
 const Cart = lazy(() => import("@pages/Cart/Cart"));
 const Products = lazy(() => import("@pages/Products/Products"));
 const AboutUs = lazy(() => import("@pages/AboutUs/AboutUs"));
-const Login = lazy(() => import("@pages/Login"));
-const Register = lazy(() => import("@pages/Register"));
-const Account = lazy(() => import("@pages/Account"));
+const Login = lazy(() => import("@pages/Login/Login"));
+const Register = lazy(() => import("@pages/Register/Register"));
+const Account = lazy(() => import("@pages/Account/Account"));
 const Orders = lazy(() => import("@pages/Orders"));
+
+// ✨ Dashboard page
+const Dashboard = lazy(() => import("@pages/Dashboard/Dashboard"));
 
 // error
 import Error from "@pages/Error";
@@ -146,6 +149,15 @@ const router = createBrowserRouter([
             ),
           },
         ],
+      },
+      // ✨ Dashboard Route
+      {
+        path: "/dashboard",
+        element: (
+          <PageSuspenseFallback>
+            <Dashboard />
+          </PageSuspenseFallback>
+        ),
       },
     ],
   },

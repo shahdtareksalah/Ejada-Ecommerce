@@ -9,7 +9,6 @@ import { Button, Spinner, Modal } from "react-bootstrap";
 import type { TProduct } from "@types";
 
 import styles from "./Product.module.css";
-const {maximumNotice, wishlistBtn } = styles;
 
 const Product = memo(
   ({
@@ -26,23 +25,17 @@ const Product = memo(
 
     const [showModal, setShowModal] = useState(false);
     const [isBtnDisabled, setIsBtnDisabled] = useState(false);
-
     const [isLoading, setIsLoading] = useState(false);
 
     const currentRemainingQuantity = max - (quantity ?? 0);
-
-    const quantityReachedToMax = currentRemainingQuantity <= 0 ? true : false;
+    const quantityReachedToMax = currentRemainingQuantity <= 0;
 
     useEffect(() => {
-      if (!isBtnDisabled) {
-        return;
-      }
-
-      const debounce = setTimeout(() => {
+      if (!isBtnDisabled) return;
+      const timer = setTimeout(() => {
         setIsBtnDisabled(false);
       }, 300);
-
-      return () => clearTimeout(debounce);
+      return () => clearTimeout(timer);
     }, [isBtnDisabled]);
 
     const addToCartHandler = () => {
@@ -75,36 +68,42 @@ const Product = memo(
           </Modal.Body>
         </Modal>
 
-        <ProductInfo title={title} price={price} img={img}>
-          <div className={wishlistBtn} onClick={likeToggleHandler}>
-            {isLoading ? (
-              <Spinner animation="border" size="sm" variant="primary" />
-            ) : isLiked ? (
-              <LikeFill />
-            ) : (
-              <Like />
-            )}
+        <div className={styles.productCard}>
+          <div className={styles.imageWrapper} data-aos="fade-up">
+            <img src={img} alt={title} className={styles.productImage} />
+            <div className={styles.wishlistBtn} onClick={likeToggleHandler}>
+              {isLoading ? (
+                <Spinner animation="border" size="sm" variant="primary" />
+              ) : isLiked ? (
+                <LikeFill />
+              ) : (
+                <Like />
+              )}
+            </div>
           </div>
-          <p className={maximumNotice}>
-            {quantityReachedToMax
-              ? "You reached to the limit"
-              : `You can add ${currentRemainingQuantity} item(s)`}
-          </p>
-          <Button
-            variant="info"
-            style={{ color: "white", width: "100%" }}
-            onClick={addToCartHandler}
-            disabled={isBtnDisabled || quantityReachedToMax}
-          >
-            {isBtnDisabled ? (
-              <>
-                <Spinner animation="border" size="sm" /> Loading...
-              </>
-            ) : (
-              "Add to cart"
-            )}
-          </Button>
-        </ProductInfo>
+          <div className={styles.infoContainer} data-aos="fade-up" data-aos-delay="100">
+            <h3 className={styles.title}>{title}</h3>
+            <p className={styles.price}>${price.toFixed(2)}</p>
+            <p className={styles.maximumNotice}>
+              {quantityReachedToMax
+                ? "You reached the limit"
+                : `You can add ${currentRemainingQuantity} item(s)`}
+            </p>
+            <Button
+              className={styles.addToCartBtn}
+              onClick={addToCartHandler}
+              disabled={isBtnDisabled || quantityReachedToMax}
+            >
+              {isBtnDisabled ? (
+                <>
+                  <Spinner animation="border" size="sm" /> Loading...
+                </>
+              ) : (
+                "Add to cart"
+              )}
+            </Button>
+          </div>
+        </div>
       </>
     );
   }

@@ -1,9 +1,12 @@
-.footerContainer {
+:root{
+    --grey-dark: #343a40;
+}
+.footer {
   margin-top: auto;
   text-align: center;
   padding: 20px 0;
-  background: linear-gradient(135deg, var(--dark-grey), var(--medium-grey));
   color: var(--white);
+  /* background-color: var(--grey-dark); */
   border-radius: 12px 12px 0 0;
   box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
 }

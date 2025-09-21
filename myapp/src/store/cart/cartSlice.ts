@@ -1,12 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 import actGetProductsByItems from "./act/actGetProductsByItems";
 import { getCartTotalQuantitySelector } from "./selectors";
-import {isString } from "@types";
-import type{ TProduct, TLoading} from "@types";
-
+import { isString } from "@types";
+import type { TProduct, TLoading } from "@types";
 
 interface ICartState {
-  items: { [key: string]: number };
+  items: Record<number, number>;
   productsFullInfo: TProduct[];
   loading: TLoading;
   error: null | string;
@@ -24,27 +23,38 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart: (state, action) => {
-      const id = action.payload;
-      if (state.items[id]) {
-        state.items[id]++;
-      } else {
-        state.items[id] = 1;
+      const product = action.payload;
+
+      // دعم الحالتين: لو جالك id بس أو كائن كامل
+      const id = typeof product === "number" ? product : product.id;
+
+      // زود الكمية
+      state.items[id] = (state.items[id] || 0) + 1;
+
+      // لو المنتج جالك ككائن كامل (new arrivals) ضيفه في productsFullInfo
+      if (typeof product !== "number") {
+        const exists = state.productsFullInfo.find((p) => p.id === product.id);
+        if (!exists) {
+          state.productsFullInfo.push(product);
+        }
       }
     },
     cartItemChangeQuantity: (state, action) => {
-      state.items[action.payload.id] = action.payload.quantity;
+      const { id, quantity } = action.payload;
+      state.items[id] = quantity;
     },
     cartItemRemove: (state, action) => {
-      delete state.items[action.payload];
+      const id = action.payload;
+      delete state.items[id];
       state.productsFullInfo = state.productsFullInfo.filter(
-        (el) => el.id !== action.payload
+        (p) => p.id !== id
       );
-    },
-    cleanCartProductsFullInfo: (state) => {
-      state.productsFullInfo = [];
     },
     clearCartAfterPlaceOrder: (state) => {
       state.items = {};
+      state.productsFullInfo = [];
+    },
+    cleanCartProductsFullInfo: (state) => {
       state.productsFullInfo = [];
     },
   },
@@ -55,7 +65,12 @@ const cartSlice = createSlice({
     });
     builder.addCase(actGetProductsByItems.fulfilled, (state, action) => {
       state.loading = "succeeded";
-      state.productsFullInfo = action.payload;
+
+      // دمج المنتجات الجديدة مع اللي موجود بالفعل
+      const newProducts = action.payload.filter(
+        (p: TProduct) => !state.productsFullInfo.find((el) => el.id === p.id)
+      );
+      state.productsFullInfo = [...state.productsFullInfo, ...newProducts];
     });
     builder.addCase(actGetProductsByItems.rejected, (state, action) => {
       state.loading = "failed";
@@ -72,8 +87,8 @@ export const {
   addToCart,
   cartItemChangeQuantity,
   cartItemRemove,
-  cleanCartProductsFullInfo,
   clearCartAfterPlaceOrder,
+  cleanCartProductsFullInfo,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

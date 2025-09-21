@@ -9,6 +9,7 @@ const Wishlist = () => {
 
   return (
     <>
+    <div style={{ margin: "40px 20px" }}>
       <Heading title="Your Wishlist" />
       <Loading status={loading} error={error} type="product">
         <GridList<TProduct>
@@ -17,6 +18,7 @@ const Wishlist = () => {
           renderItem={(record) => <Product {...record} />}
         />
       </Loading>
+      </div>
     </>
   );
 };

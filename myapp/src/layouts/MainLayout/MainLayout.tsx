@@ -7,7 +7,7 @@ const { container, wrapper } = styles;
 
 const MainLayout = () => {
   return (
-    <Container className={container}>
+    <Container fluid className={container}>
       <Header />
       <div className={wrapper}>
         <Outlet />

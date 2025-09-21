@@ -1,39 +1,112 @@
-.headerContainer {
-  padding: 20px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-  border-radius: 0 0 12px 12px;
-  box-shadow: var(--shadow);
-  margin-bottom: 1rem;
+:root {
+  --white: #ffffff;
+  --black: #111111;
+  --grey-900: #222222;
 }
 
-.headerLogo {
-  color: var(--white);
-  text-decoration: inherit;
-  font-size: 2.3rem;
-  margin: 0;
+/* Navbar أساسي */
+:global(.customNavbar) {
+  background-color: var(--black) !important;
+  box-shadow: none !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color 0.4s ease, color 0.3s ease;
+}
+
+/* روابط Navbar */
+:global(.customNavbar) :global(.nav-link),
+:global(.customNavbar) :global(.dropdown-toggle) {
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  color: var(--white) !important;
+  position: relative; /* للخط عند hover */
   transition: color 0.3s ease;
 }
 
-.headerLogo:hover {
-  color: var(--light-blue);
+/* خط تحت الروابط عند hover */
+:global(.customNavbar .nav-link::after),
+:global(.customNavbar .dropdown-toggle::after) {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--grey-900);
+  transition: width 0.3s ease;
 }
 
-.headerLogo h1 {
-  margin: 0;
-  display: flex;
+:global(.customNavbar .nav-link:hover::after),
+:global(.customNavbar .dropdown-toggle:hover::after) {
+  width: 100%;
+}
+
+/* Dropdown Menu */
+:global(.customNavbar .dropdown-menu) {
+  background-color: var(--black);
+  border: none;
+  padding: 0.5rem 0;
+  min-width: 200px;
+}
+
+/* Dropdown Items */
+:global(.customNavbar .dropdown-item) {
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.6rem 1.5rem;
+  color: var(--white);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover على Dropdown Items */
+:global(.customNavbar .dropdown-item:hover) {
+  color: var(--black);
+  background-color: var(--white);
+}
+
+/* شعار الموقع */
+.headerLogo {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 2.3rem;
   font-weight: 700;
+  margin-right: 20px;
+  transition: color 0.3s ease;
 }
 
-.headerLogo h1 span {
-  display: block;
-  margin-right: 5px;
+.headerLogo span {
+  color:rgb(231, 253, 144);
 }
 
+/* Left Bar */
 .headerLeftBar {
   display: flex;
-  flex-direction: row;
   gap: 1rem;
+  color: #ffffff;
+}
+
+.headerLeftBar a {
+  color: var(--white);
+  font-size: 1.2rem;
+  position: relative; /* للخط عند hover */
+  transition: color 0.3s ease;
+}
+
+/* خط تحت روابط Left Bar عند hover */
+.headerLeftBar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background-color: var(--white);
+  transition: width 0.3s ease;
+}
+
+.headerLeftBar a:hover::after {
+  width: 100%;
 }
