@@ -20,12 +20,15 @@ const NewArrivals: React.FC = () => {
   }, [dispatch]);
 
   const handleToggle = () => {
-    if (visibleCount >= newArrivals.length) {
-      setVisibleCount(initialCount);
-    } else {
-      setVisibleCount(Math.min(visibleCount + increment, newArrivals.length));
-    }
-  };
+  if (visibleCount >= newArrivals.length) {
+    // لو كله ظاهر → رجّع للعدد المبدئي
+    setVisibleCount(initialCount);
+  } else {
+    // لو لسه مش كله ظاهر → اعرض الكل مرة واحدة
+    setVisibleCount(newArrivals.length);
+  }
+};
+
 
   const handleAddToCart = (item: any) => {
    
@@ -65,7 +68,7 @@ const NewArrivals: React.FC = () => {
       <Row className="g-4 justify-content-center">
         {newArrivals.slice(0, visibleCount).map((item) => (
           <Col key={item.id} xs={12} sm={6} md={4} lg={3}>
-            <div className={styles.productCard} data-aos="fade-up" data-aos-delay={`${item.id * 100}`}>
+            <div className={styles.productCard} data-aos="fade-up" data-aos-delay={`${item.id * 50}`}>
               <img src={item.img} alt={item.title} className="img-fluid" />
               <div className="text-center p-3">
                 <h5 className={styles.productTitle}>{item.title}</h5>

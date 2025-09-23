@@ -460,6 +460,41 @@
       ],
       "subtotal": 2697.25,
       "id": 15
+    },
+    {
+      "userId": 2,
+      "items": [
+        {
+          "id": 3,
+          "title": "Bespoke Steel Gloves",
+          "price": 519.25,
+          "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:4a10232f-5482-432a-9b32-4e3e31957ab3/as/EID-0cbde6eadc25d7fef3b3424d914ac0f91a6dccd7.jpg?preferwebp=true&width=1920&auto=webp",
+          "quantity": 1
+        },
+        {
+          "id": 5,
+          "title": "Sweatshirt shorts",
+          "price": 300,
+          "img": "https://www.gliks.com/cdn/shop/files/Lifestyle-Mica-Denim-High-Rise-Wide-Leg-Jeans-Women-Rustic-Orange-MDP-W506CM_3000x.jpg",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 819.25,
+      "id": 16
+    },
+    {
+      "userId": 2,
+      "items": [
+        {
+          "id": 2,
+          "title": "Tasty Bronze Hat",
+          "price": 200,
+          "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:5ab32433-2fed-4299-bdfb-b6dff0426898/as/EID-a8b0d3af7d2d406498aed6d5d07daee6782355d9.jpg?preferwebp=true&width=1920&auto=webp",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 200,
+      "id": 17
     }
   ],
   "newArrivals": [
@@ -518,6 +553,14 @@
       "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:5ab32433-2fed-4299-bdfb-b6dff0426898/as/EID-a8b0d3af7d2d406498aed6d5d07daee6782355d9.jpg?preferwebp=true&width=1920&auto=webp",
       "max": 10,
       "id": 8
+    },
+    {
+      "title": "Shadow Coat",
+      "price": 687,
+      "cat_prefix": "women",
+      "img": "https://media.alshaya.com/adobe/assets/urn:aaid:aem:711c177c-2ae3-4a97-b250-8ede74258248/as/EID-0ab007bf0687dc5e5adc57d9e913d9478599bb1c.jpg?width=450&height=675&preferwebp=true",
+      "max": 10,
+      "id": 10
     }
   ]
 }
